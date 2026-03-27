@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@mfe/shared": ["../../packages/shared/src"]
+    }
+  },
+  "include": ["src/**/*", "src/**/*.d.ts", "../../packages/shared/src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

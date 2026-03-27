@@ -1,0 +1,88 @@
+{
+  "name": "microfrontend-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready micro-frontend monorepo template with Webpack 5 Module Federation, React 19, TypeScript, pnpm workspaces — shell + remote app architecture",
+  "keywords": [
+    "micro-frontend",
+    "microfrontend",
+    "module-federation",
+    "webpack5",
+    "react",
+    "react19",
+    "typescript",
+    "monorepo",
+    "pnpm",
+    "pnpm-workspaces",
+    "shell",
+    "host",
+    "remote",
+    "msal",
+    "azure-ad",
+    "zustand",
+    "design-system",
+    "template",
+    "boilerplate",
+    "starter",
+    "enterprise"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel run start",
+    "dev:shell": "pnpm --filter shell run start",
+    "dev:remote": "pnpm --filter remote-app run start",
+    "build": "pnpm -r run build",
+    "build:shell": "pnpm --filter shell run build",
+    "build:remote": "pnpm --filter remote-app run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "validate": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "audit": "pnpm -r run audit",
+    "analyze": "pnpm -r --parallel run analyze",
+    "analyze:shell": "pnpm --filter shell run analyze",
+    "analyze:remote": "pnpm --filter remote-app run analyze",
+    "clean": "pnpm -r exec rm -rf dist node_modules/.cache",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset publish",
+    "release": "pnpm run changeset:version",
+    "commit": "git-cz",
+    "prepare": "husky",
+    "generate:remote": "bash scripts/generate-remote.sh"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.6.0",
+    "@changesets/cli": "^2.30.0",
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "commitizen": "^4.3.1",
+    "cz-conventional-changelog": "^3.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,scss,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
