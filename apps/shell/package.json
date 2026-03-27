@@ -44,7 +44,7 @@
     "cross-env": "^7.0.3",
     "css-loader": "^7.1.2",
     "css-minimizer-webpack-plugin": "^8.0.0",
-    "dotenv": "^16.5.0",
+    "dotenv": "^17.3.1",
     "dotenv-webpack": "^9.0.0",
     "eslint": "^10.1.0",
     "eslint-config-prettier": "^10.1.8",
